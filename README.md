@@ -1,2 +1,2 @@
-# Smart-Waste-Management-System
+# Smart Waste Classifier
 Model to classify different waste materials by using images.
