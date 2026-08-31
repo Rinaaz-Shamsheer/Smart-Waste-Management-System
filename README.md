@@ -4,7 +4,7 @@ A 10-class waste image classifier built with transfer learning on **MobileNetV2*
 
 ## Overview
 
-This project classifies waste images into 10 categories — `battery`, `biological`, `cardboard`, `clothes`, `glass`, `metal`, `paper`, `plastic`, `shoes`, and `trash` — using a pretrained MobileNetV2 backbone with a custom classification head, trained in Google Colab.
+This project classifies waste images into 10 categories : `battery`, `biological`, `cardboard`, `clothes`, `glass`, `metal`, `paper`, `plastic`, `shoes`, and `trash` using a pretrained MobileNetV2 backbone with a custom classification head, trained in Google Colab.
 
 ## Dataset
 
@@ -40,7 +40,7 @@ Training was done in three stages:
 2. **Stage 2 — Fine-tuning (15 epochs).** Last 60 layers of MobileNetV2 unfrozen and fine-tuned at a reduced learning rate (`1e-5`) to adapt pretrained features to waste-specific imagery. Reaches ~92.7% validation accuracy.
 3. **Stage 2b — Class-weighted fine-tuning (up to 5 epochs).** A short additional fine-tuning pass with `class_weight` applied, computed from training-set class frequencies, to improve performance on underrepresented classes (notably `trash`).
 
-**Data augmentation** (training set only): horizontal and vertical flips, full-range rotation, and zoom — set wider than typical defaults, since waste items in a bin have no fixed "upright" orientation, unlike most natural photo datasets.
+**Data augmentation** (training set only): horizontal and vertical flips, full-range rotation, and zoom. They are set wider than typical defaults, since waste items in a bin have no fixed "upright" orientation, unlike most natural photo datasets.
 
 **Callbacks:** `EarlyStopping` (monitoring validation loss, patience of 3, restores best weights) and `ModelCheckpoint` (saves the best model per stage).
 
